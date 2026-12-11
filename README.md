@@ -17,7 +17,7 @@ sunrise/sunset and the nearest calendar events. One widget, three layouts picked
 
 ## Setup
 
-1. Install the APK from [Releases](../../releases).
+1. Install the APK from the download link below.
 2. Create a Weather API key in Google Cloud (billing account required, restrict the key to the Weather API).
 3. Open the app, paste the key, set the place, press "Сохранить и обновить".
 4. Add the widget to the home screen and resize it.
@@ -28,10 +28,18 @@ and is never part of the source code or the APK.
 On Xiaomi phones allow Autostart and set battery saver to "No restrictions" for the app,
 otherwise background refresh stops.
 
+## Download
+
+Current version: [chasy-i-pogoda-0.2.apk](https://github.com/Alibek88alarko/clock-weather-widget/raw/main/dist/chasy-i-pogoda-0.2.apk)
+
 ## Updates
 
-Releases are published here, so [Obtainium](https://f-droid.org/packages/dev.imranr.obtainium.fdroid/)
-can track this repository and offer each new version on the phone.
+The link above always points at the latest APK, so [Obtainium](https://f-droid.org/packages/dev.imranr.obtainium.fdroid/)
+can watch this page and offer each new version on the phone. In Obtainium:
+
+1. Add App, source URL `https://github.com/Alibek88alarko/clock-weather-widget`.
+2. Override Source: `HTML`.
+3. Version extraction regex: `chasy-i-pogoda-(\d+(?:\.\d+)+)\.apk`, match group `1`.
 
 ## Build
 
@@ -39,6 +47,7 @@ Plain Java, no third-party runtime dependencies. Requires JDK 17+ and the Androi
 
 ```
 gradle :app:testReleaseUnitTest :app:assembleRelease
+tools/make_dist.sh   # copies the signed APK to dist/ and updates the link above
 ```
 
 Release signing reads `keystore/signing.properties` and `keystore/widget.jks`, which are not in the repository.

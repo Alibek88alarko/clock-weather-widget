@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Часы и погода</string>
+    <string name="widget_desc">Часы, дата, погода Google, осадки по часам, восход и закат, ближайшие события</string>
+    <string name="key_title">Ключ Weather API</string>
+    <string name="key_hint">Вставь ключ</string>
+    <string name="place_title">Место: широта и долгота</string>
+    <string name="lat_hint">Широта</string>
+    <string name="lon_hint">Долгота</string>
+    <string name="loc_btn">Взять с телефона</string>
+    <string name="cal_box">Показывать события календаря</string>
+    <string name="alpha_label">Прозрачность фона виджета: %1$d%%</string>
+    <string name="save_btn">Сохранить и обновить</string>
+    <string name="status_title">Состояние</string>
+    <string name="xiaomi_hint">На Xiaomi включи «Автозапуск» и в «Контроле активности» выбери «Нет ограничений». Иначе прошивка остановит обновление в фоне и погода замрёт.</string>
+    <string name="app_settings_btn">Открыть настройки приложения</string>
+</resources>

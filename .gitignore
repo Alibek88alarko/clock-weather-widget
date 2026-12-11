@@ -1,0 +1,9 @@
+# Signing key and local machine paths must not go to a public repository
+keystore/
+local.properties
+.gradle/
+build/
+app/build/
+
+# Generated previews
+tools/icons_preview.*

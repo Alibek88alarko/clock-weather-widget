@@ -167,6 +167,7 @@ final class WidgetRenderer {
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         rv.setOnClickPendingIntent(R.id.root, open);
+        rv.setOnClickPendingIntent(R.id.clock_area, ClockLauncher.pendingIntent(c));
         return rv;
     }
 

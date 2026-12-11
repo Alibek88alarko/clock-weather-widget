@@ -215,6 +215,7 @@ public class MainActivity extends Activity {
         if (err != null) s.append("\nПоследняя ошибка: ").append(err);
         s.append("\nЗапросов сегодня: ").append(Prefs.requestsToday(this))
                 .append(" из ").append(Prefs.DAILY_BUDGET);
+        s.append("\nНажатие на часы открывает: ").append(ClockLauncher.describe(this));
         s.append("\nФоновое обновление: ").append(Scheduler.scheduled(this) ? "запланировано" : "не запланировано");
         String sizes = Prefs.sizes(this);
         s.append("\nВиджеты на экране: ").append(sizes.isEmpty() ? "нет" : "\n" + sizes);

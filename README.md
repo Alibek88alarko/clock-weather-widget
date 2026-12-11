@@ -30,7 +30,7 @@ otherwise background refresh stops.
 
 ## Download
 
-Current version: [chasy-i-pogoda-0.2.apk](https://github.com/Alibek88alarko/clock-weather-widget/raw/main/dist/chasy-i-pogoda-0.2.apk)
+Current version: [chasy-i-pogoda-0.3.apk](https://github.com/Alibek88alarko/clock-weather-widget/raw/main/dist/chasy-i-pogoda-0.3.apk)
 
 ## Updates
 

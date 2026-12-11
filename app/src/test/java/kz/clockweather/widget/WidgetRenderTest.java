@@ -8,6 +8,10 @@ import android.app.Activity;
 import android.appwidget.AppWidgetManager;
 import android.os.Bundle;
 import android.content.Context;
+import android.provider.AlarmClock;
+import android.content.IntentFilter;
+import android.content.Intent;
+import android.content.ComponentName;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.os.Looper;
@@ -30,6 +34,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
+import org.robolectric.shadows.ShadowPackageManager;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -317,5 +322,49 @@ public class WidgetRenderTest {
         assertEquals(60, Prefs.transparency(c));
         MainActivity again = Robolectric.buildActivity(MainActivity.class).setup().get();
         assertEquals(12, ((SeekBar) again.findViewById(R.id.alpha_bar)).getProgress());
+    }
+
+    private ShadowPackageManager pm() {
+        return Shadows.shadowOf(c.getPackageManager());
+    }
+
+    @Test
+    public void clockTapOpensTheInstalledClockApp() {
+        ComponentName clock = new ComponentName("com.android.deskclock", "com.android.deskclock.DeskClockTabActivity");
+        pm().addActivityIfNotPresent(clock);
+        IntentFilter f = new IntentFilter(Intent.ACTION_MAIN);
+        f.addCategory(Intent.CATEGORY_LAUNCHER);
+        f.addCategory(Intent.CATEGORY_DEFAULT);
+        pm().addIntentFilterForActivity(clock, f);
+        assertEquals(clock, ClockLauncher.intent(c).getComponent());
+    }
+
+    @Test
+    public void clockTapFallsBackToAnyAlarmsApp() {
+        ComponentName other = new ComponentName("org.example.clock", "org.example.clock.Alarms");
+        pm().addActivityIfNotPresent(other);
+        IntentFilter f = new IntentFilter(AlarmClock.ACTION_SHOW_ALARMS);
+        f.addCategory(Intent.CATEGORY_DEFAULT);
+        pm().addIntentFilterForActivity(other, f);
+        assertEquals(AlarmClock.ACTION_SHOW_ALARMS, ClockLauncher.intent(c).getAction());
+    }
+
+    @Test
+    public void clockTapFallsBackToSettingsWithoutAClockApp() {
+        assertEquals(new ComponentName(c, MainActivity.class), ClockLauncher.intent(c).getComponent());
+        assertTrue(ClockLauncher.describe(c).startsWith("настройки виджета"));
+    }
+
+    @Test
+    public void clockHasItsOwnTapActionInEveryLayout() throws Exception {
+        int[] modes = {WidgetRenderer.SMALL, WidgetRenderer.MEDIUM, WidgetRenderer.LARGE};
+        int[] heights = {92, 200, 420};
+        for (int i = 0; i < modes.length; i++) {
+            View v = render(WidgetRenderer.build(c, modes[i], sample(), events(1)), 380, heights[i], "tap_" + i + ".png");
+            View clock = v.findViewById(R.id.clock_area);
+            assertNotNull("clock_area missing in layout " + i, clock);
+            assertTrue("clock tap not set in layout " + i, clock.hasOnClickListeners());
+            assertTrue("widget tap not set in layout " + i, v.hasOnClickListeners());
+        }
     }
 }

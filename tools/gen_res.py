@@ -118,7 +118,7 @@ def clock(size, digits):
     height = "match_parent" if size is None else f"{size}dp"
     width = "148dp" if size is None else f"{size}dp"
     return f'''
-    <FrameLayout android:layout_width="{width}" android:layout_height="{height}">
+    <FrameLayout android:id="@+id/clock_area" android:layout_width="{width}" android:layout_height="{height}">
         <AnalogClock android:layout_width="match_parent" android:layout_height="match_parent"
             android:dial="@drawable/clock_dial" android:hand_hour="@drawable/clock_hour"
             android:hand_minute="@drawable/clock_minute" />
@@ -155,7 +155,7 @@ SMALL = f'''<?xml version="1.0" encoding="utf-8"?>
 
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
         android:orientation="vertical">
-        <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
+        <TextClock android:id="@+id/clock_area" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:format12Hour="HH:mm" android:format24Hour="HH:mm" android:textColor="#FFFFFF"
             android:textSize="40dp" android:fontFamily="sans-serif-light" android:includeFontPadding="false" />
         <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"

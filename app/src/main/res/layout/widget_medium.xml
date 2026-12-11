@@ -8,7 +8,7 @@
         android:orientation="horizontal" android:gravity="center_vertical"
         android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="10dp">
 
-        <FrameLayout android:layout_width="148dp" android:layout_height="match_parent">
+        <FrameLayout android:id="@+id/clock_area" android:layout_width="148dp" android:layout_height="match_parent">
             <AnalogClock android:layout_width="match_parent" android:layout_height="match_parent"
                 android:dial="@drawable/clock_dial" android:hand_hour="@drawable/clock_hour"
                 android:hand_minute="@drawable/clock_minute" />
